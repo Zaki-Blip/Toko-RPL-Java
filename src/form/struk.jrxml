@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="struk" language="groovy" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e54f8cd9-2e77-4aa1-9a12-04a196621b64">
+	<property name="ireport.zoom" value="3.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="id_transaksi" class="java.lang.Integer"/>
+	<parameter name="parameter1" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT t.id AS no_faktur, t.tanggal_transaksi,
+i.nama AS nama_barang, dt.quantity,
+i.harga AS harga_satuan, dt.subtotal_harga,
+t.jumlah_item, t.total_harga
+FROM transaksi t
+JOIN detail_transaksi dt ON t.id = dt.transaksi_id
+JOIN item i ON dt.item_id = i.id
+WHERE t.id = $P{id_transaksi}]]>
+	</queryString>
+	<field name="no_faktur" class="java.lang.Integer"/>
+	<field name="tanggal_transaksi" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nama_barang" class="java.lang.String"/>
+	<field name="quantity" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="harga_satuan" class="java.lang.Integer"/>
+	<field name="subtotal_harga" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="jumlah_item" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="total_harga" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<title>
+		<band height="70">
+			<staticText>
+				<reportElement uuid="8a9cdf0f-abef-4ce0-b45e-270cf17c7ce1" x="0" y="10" width="310" height="30" forecolor="#66FF66"/>
+				<textElement textAlignment="Center">
+					<font size="22" isBold="true"/>
+				</textElement>
+				<text><![CDATA[KEDAI JEKII]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="54649a9e-6870-4103-9958-88d686da659b" x="0" y="40" width="310" height="20" forecolor="#00CC00"/>
+				<textElement textAlignment="Center">
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Jl. Mpo Nori, Bambu Apus, Cipayung]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="bece1a67-a193-4b93-a082-915415b67417" x="0" y="55" width="310" height="15"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA["No Faktur: " + $F{no_faktur}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="25">
+			<line>
+				<reportElement uuid="c077913e-720a-4e06-8e27-8cdafb52131f" x="0" y="0" width="310" height="1"/>
+			</line>
+			<staticText>
+				<reportElement uuid="204b75a0-c03c-40a4-be88-15978fa52a88" x="0" y="5" width="140" height="18"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nama Barang]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="fc9c6a18-37df-4e2f-8349-7f91206c2122" x="140" y="5" width="40" height="18"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Qty]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="860172aa-1319-42b2-b4aa-28c1d8eed907" x="180" y="5" width="60" height="18"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Harga]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="fd511dc0-a520-4270-9e83-7ff2f5c36c52" mode="Opaque" x="240" y="5" width="70" height="18"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Subtotal]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="803b0ac5-ae65-4358-b4bc-83573e3ac14a" x="0" y="24" width="310" height="1"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<textField>
+				<reportElement uuid="277c9f64-7cdd-4b22-9db8-72d597a4b8a6" x="0" y="0" width="140" height="18"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{nama_barang}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="431c741c-0dfd-4943-a235-b3233a4ffb96" x="140" y="0" width="40" height="18"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="013c6df5-1474-4147-bd87-3825ce216a5c" x="180" y="0" width="60" height="18"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Rp " + $F{harga_satuan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="7baed05b-af2c-4d5a-a1c1-929db3dab54f" x="240" y="0" width="70" height="18"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Rp " + $F{subtotal_harga}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="93">
+			<line>
+				<reportElement uuid="606f9674-40bd-4fea-8876-ba0130ee179e" x="0" y="0" width="310" height="1"/>
+			</line>
+			<textField>
+				<reportElement uuid="d63a1706-393a-492c-a083-ddc5609a446c" x="0" y="10" width="310" height="18"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Jumlah Item: " + $F{jumlah_item}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="3ef5b9fe-1545-484b-b099-24ce5d683a32" x="0" y="30" width="310" height="20"/>
+				<textElement textAlignment="Right">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total: Rp " + $F{total_harga}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement uuid="c4779eb7-3bea-43f8-a768-85222cf4998f" x="0" y="55" width="310" height="1"/>
+			</line>
+		</band>
+	</summary>
+</jasperReport>
